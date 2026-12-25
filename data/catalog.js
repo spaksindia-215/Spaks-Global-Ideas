@@ -153,11 +153,11 @@ export const CATALOG = [
   {
     "slug": "kitchen-care",
     "title": "Kitchen Care Range",
-    "blurb": "Dish wash concentrate, kitchen degreaser and drain power booster.",
+    "blurb": "Dish wash concentrate, kitchen degreaser, drain cleaner and drain power booster.",
     "items": [
       {
         "name": "Dish Wash Concentrate (Lime)",
-        "code": "GLOBAL-DISH-STAR",
+        "code": "GLOBAL-DISH-WASH-STAR",
         "dilution": "1:7=8 · 1:9=10 water",
         "pack": "50 KG / 25 KG",
         "unit": "/ kg",
@@ -186,8 +186,14 @@ export const CATALOG = [
         ]
       },
       {
-        "name": "Drain Chock Cleaner (Liquid) Power Booster",
-        "code": "DRAIN KLEEN POWER",
+        "name": "Drain Chock Cleaner (Liquid)",
+        "code": "GLOBAL DRAIN KLEEN",
+        "pack": "25 KG",
+        "on_request": true
+      },
+      {
+        "name": "Power Booster",
+        "code": "GLOBAL POWER BOOSTER",
         "dilution": "10% only",
         "pack": "50 KG / 25 KG",
         "unit": "/ kg",
