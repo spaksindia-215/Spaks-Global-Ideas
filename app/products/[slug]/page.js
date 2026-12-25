@@ -42,6 +42,8 @@ export default async function CategoryPage({ params }) {
   const next = idx < CATALOG.length - 1 ? CATALOG[idx + 1] : null;
   const imgs = (GALLERY[cat.slug] || []).slice(0, 6);
   const waHref = `${WA}?text=${encodeURIComponent('Hello! I want to enquire about ' + cat.title + ' products.')}`;
+  const hasCode = cat.items.some((it) => it.code);
+  const hasDilution = cat.items.some((it) => it.dilution);
   const note =
     cat.note ||
     'All rates are GST paid — no extra tax. Minimum order as per pack size. Rates subject to change without notice.';
@@ -73,11 +75,11 @@ export default async function CategoryPage({ params }) {
               <thead>
                 <tr>
                   <th>No.</th>
-                  <th>Name of Product</th>
-                  <th>Code of Product</th>
-                  <th>Dilution</th>
-                  <th>Minimum Packing</th>
-                  <th>Rate / KG / LTR</th>
+                  <th className="col-name">Name of Product</th>
+                  {hasCode && <th className="col-code">Code of Product</th>}
+                  {hasDilution && <th className="col-dil">Dilution</th>}
+                  <th className="col-pack">Minimum Packing</th>
+                  <th className="col-rate">Rate / KG / LTR</th>
                 </tr>
               </thead>
               <tbody>
@@ -94,12 +96,16 @@ export default async function CategoryPage({ params }) {
                       {it.note ? <div className="pnote">{it.note}</div> : null}
                       {it.req ? <div className="preq">{it.req}</div> : null}
                     </td>
-                    <td data-l="Code of Product">
-                      {it.code ? <span className="pcode">{it.code}</span> : <span className="pdash">—</span>}
-                    </td>
-                    <td data-l="Dilution">
-                      {it.dilution ? <span className="pdil">{it.dilution}</span> : <span className="pdash">—</span>}
-                    </td>
+                    {hasCode && (
+                      <td data-l="Code of Product">
+                        {it.code ? <span className="pcode">{it.code}</span> : <span className="pdash">—</span>}
+                      </td>
+                    )}
+                    {hasDilution && (
+                      <td data-l="Dilution">
+                        {it.dilution ? <span className="pdil">{it.dilution}</span> : <span className="pdash">—</span>}
+                      </td>
+                    )}
                     <td data-l="Minimum Packing">
                       <div className="tpack">{it.pack || '—'}</div>
                     </td>

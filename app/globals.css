@@ -96,14 +96,14 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding:16px 0;font-si
 .gallery figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;height:150px;min-width:120px}
 .gallery img{max-height:128px;width:auto;max-width:230px;object-fit:contain}
 .table-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
-table.price{width:100%;border-collapse:collapse;min-width:900px}
+table.price{width:100%;border-collapse:collapse;min-width:900px;table-layout:fixed}
 table.price th{background:#f0f5ff;text-align:left;padding:13px 14px;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--blue);border-bottom:1px solid var(--line);white-space:nowrap}
 table.price th:nth-child(1){width:52px}
-table.price th:nth-child(2){width:24%}
-table.price th:nth-child(3){width:17%}
-table.price th:nth-child(4){width:13%}
-table.price th:nth-child(5){width:16%}
-table.price th:nth-child(6){width:15%}
+table.price th.col-name{width:auto}
+table.price th.col-code{width:17%}
+table.price th.col-dil{width:13%}
+table.price th.col-pack{width:16%}
+table.price th.col-rate{width:15%}
 table.price td{padding:14px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
 table.price tr:last-child td{border-bottom:0}
 table.price tr:hover td{background:#fafcff}
