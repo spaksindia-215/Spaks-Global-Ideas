@@ -72,36 +72,38 @@ export default async function CategoryPage({ params }) {
             <table className="price cards">
               <thead>
                 <tr>
-                  <th>#</th>
-                  <th>Product</th>
-                  <th>Packing</th>
-                  <th>Rate (INR)</th>
+                  <th>No.</th>
+                  <th>Name of Product</th>
+                  <th>Code of Product</th>
+                  <th>Dilution</th>
+                  <th>Minimum Packing</th>
+                  <th>Rate / KG / LTR</th>
                 </tr>
               </thead>
               <tbody>
                 {cat.items.map((it, i) => (
                   <tr key={i}>
                     <td className="num">{i + 1}</td>
-                    <td>
+                    <td className="pname-cell">
                       <div className="pname">{it.name}</div>
-                      {it.code ? (
-                        <div>
-                          <span className="pcode">{it.code}</span>
-                        </div>
-                      ) : null}
                       {it.variants ? (
                         <div className="pvar">
                           <b>Fragrances / variants:</b> {it.variants}
                         </div>
                       ) : null}
-                      {it.dilution ? <div className="pdil">Dilution {it.dilution}</div> : null}
                       {it.note ? <div className="pnote">{it.note}</div> : null}
                       {it.req ? <div className="preq">{it.req}</div> : null}
                     </td>
-                    <td data-l="Packing">
-                      <div className="tpack">{it.pack || ''}</div>
+                    <td data-l="Code of Product">
+                      {it.code ? <span className="pcode">{it.code}</span> : <span className="pdash">—</span>}
                     </td>
-                    <td className="rate" data-l="Rate (INR)">
+                    <td data-l="Dilution">
+                      {it.dilution ? <span className="pdil">{it.dilution}</span> : <span className="pdash">—</span>}
+                    </td>
+                    <td data-l="Minimum Packing">
+                      <div className="tpack">{it.pack || '—'}</div>
+                    </td>
+                    <td className="rate" data-l="Rate / KG / LTR">
                       <RateCell item={it} />
                     </td>
                   </tr>

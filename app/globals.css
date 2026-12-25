@@ -96,19 +96,27 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding:16px 0;font-si
 .gallery figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;height:150px;min-width:120px}
 .gallery img{max-height:128px;width:auto;max-width:230px;object-fit:contain}
 .table-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
-table.price{width:100%;border-collapse:collapse;min-width:720px}
-table.price th{background:#f0f5ff;text-align:left;padding:13px 16px;font-size:12.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--blue);border-bottom:1px solid var(--line)}
-table.price td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+table.price{width:100%;border-collapse:collapse;min-width:900px}
+table.price th{background:#f0f5ff;text-align:left;padding:13px 14px;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--blue);border-bottom:1px solid var(--line);white-space:nowrap}
+table.price th:nth-child(1){width:52px}
+table.price th:nth-child(2){width:24%}
+table.price th:nth-child(3){width:17%}
+table.price th:nth-child(4){width:13%}
+table.price th:nth-child(5){width:16%}
+table.price th:nth-child(6){width:15%}
+table.price td{padding:14px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
 table.price tr:last-child td{border-bottom:0}
 table.price tr:hover td{background:#fafcff}
-td.num{color:var(--muted);width:44px;font-weight:600}
-.pname{font-weight:700;font-size:15.5px}
-.pcode{font-family:Consolas,"Courier New",monospace;font-size:12px;color:var(--blue);background:#eef4ff;display:inline-block;padding:1px 7px;border-radius:6px;margin-top:4px}
+td.num{color:var(--muted);width:52px;font-weight:600}
+.pname-cell{min-width:190px}
+.pname{font-weight:700;font-size:15.5px;line-height:1.4}
+.pcode{font-family:Consolas,"Courier New",monospace;font-size:12.5px;color:var(--blue);background:#eef4ff;display:inline-block;padding:2px 8px;border-radius:6px;line-height:1.45;font-weight:600;overflow-wrap:anywhere}
 .pvar{font-size:13px;color:var(--muted);margin-top:5px}
-.pdil{font-size:12.5px;color:#0b6b4f;background:#e9faf3;display:inline-block;padding:2px 8px;border-radius:6px;margin-top:6px;font-weight:600}
+.pdil{font-size:12.5px;color:#0b6b4f;background:#e9faf3;display:inline-block;padding:2px 8px;border-radius:6px;font-weight:600;line-height:1.45}
+.pdash{color:#94a3b8}
 .pnote{font-size:13px;color:var(--muted);margin-top:6px;max-width:460px}
 .preq{font-size:12.5px;color:#8a5a00;margin-top:4px}
-.tpack{font-size:14px;color:#334155;font-weight:600}
+.tpack{font-size:13.5px;color:#334155;font-weight:600;white-space:nowrap}
 .rate{white-space:nowrap}
 .rate .r{display:flex;align-items:baseline;gap:8px;padding:2px 0}
 .rate .r b{font-size:18px;color:var(--blue);letter-spacing:-.3px}
@@ -160,7 +168,8 @@ td.num{color:var(--muted);width:44px;font-weight:600}
   table.price.cards tr{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(15,23,42,.05);padding:14px 16px;margin-bottom:14px}
   table.price.cards tr:hover td{background:transparent}
   table.price.cards td{display:block;border:0;padding:2px 0;width:auto}
-  table.price.cards td.num{display:none}
+  table.price.cards td.num{display:block;width:auto;padding:0 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+  table.price.cards td.num:before{content:"No. "}
   table.price.cards td[data-l]{margin-top:8px}
   table.price.cards td[data-l]:before{content:attr(data-l);display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700;margin-bottom:2px}
   table.price.cards td.rate{white-space:normal}
